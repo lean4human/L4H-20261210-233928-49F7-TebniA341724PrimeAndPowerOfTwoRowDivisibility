@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-233928-49F7-TebniA341724PrimeAndPowerOfTwoRowDivisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the entries of the triangle by\n$$\nT(n,k)=n![x^n]\\frac{x^k}{k!\\bigl(1-2\\sinh(-x)\\bigr)}.\n$$\n\nProve both of Tebni’s conjectures.\n\n1. For every prime $p$ and every $0<k<p$, the coefficient $T(p,k)$ is an integer divisible by $p$.\n2. For every $m\\ge 0$, put $n=2^m$. For every $0\\le k<n$, the coefficient $T(n,k)$ is an integer divisible by $n$.",
+          "title": "Tebni’s prime and power-of-two row divisibility conjectures for OEIS A341724",
+          "value": "The conjectures give uniform divisibility of the A341724 coefficients in the specified prime rows and power-of-two rows, including the zeroth column in the power-of-two case."
+        },
+        "zh": {
+          "statement": "定义三角阵的元素为\n$$\nT(n,k)=n![x^n]\\frac{x^k}{k!\\bigl(1-2\\sinh(-x)\\bigr)}.\n$$\n\n证明 Tebni 的两条猜想。\n\n1. 对任意素数 $p$，只要 $0<k<p$，系数 $T(p,k)$ 是可被 $p$ 整除的整数。\n2. 对任意 $m\\ge 0$，令 $n=2^m$。只要 $0\\le k<n$，系数 $T(n,k)$ 是可被 $n$ 整除的整数。",
+          "title": "Tebni 关于 OEIS A341724 素数行和二的幂次行整除性的猜想",
+          "value": "两条猜想给出 A341724 三角阵在指定素数行和二的幂次行中的统一整除性质，二的幂次行的结论也涵盖第零列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mélika Tebni"
+        ],
+        "locator": "OEIS A341724, COMMENTS, both conjectures credited to Tebni on September 4, 2023, and FORMULA, the column exponential generating function credited to Tebni on the same date.",
+        "path": "README.md",
+        "prior_credit": "Mélika Tebni proposed both conjectures and supplied the column generating function. Anthony G. Shannon and Richard L. Ollerton give the underlying array in Table 3 of their 2021 paper. Trureturing proves both conjectures in TebniA341724RowDivisibility.result.",
+        "revision": "c0e2e18f5da2c5565cba9061c8abf22f9e38d48d",
+        "sha256": "6aeb2c2b56cb4f9457454927803182f30f3df8bc22f8b0e3f51ab53119ceb8f2"
+      },
+      "state": "preparing",
+      "target_digest": "c88b60c70eb62e4781fceb87c2b36b4b7f7ee2aaf75712956915cf3bcfac0330"
+    }
+  }
 }
