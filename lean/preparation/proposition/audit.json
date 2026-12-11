@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At column zero the column monomial is one and the reciprocal factorial is one. The rescaling operation substitutes the negative indeterminate, preserving the sign in the source.",
+      "clause": "column-coefficients",
+      "conclusion": "Multiplying the ordinary coefficient at the row degree by the factorial of the row degree converts the column exponential generating function to the entry of the triangle.",
+      "definitions": "The column monomial is multiplied by the embedded reciprocal column factorial and the inverse of one minus twice the hyperbolic sine at the negative indeterminate.",
+      "dependencies": "Mathlib provides the coefficient map, constant series embedding, rescaling and inverse for formal power series over the rationals.",
+      "hypotheses": "Every natural factorial is nonzero over the rationals. The denominator has constant coefficient one because the formal hyperbolic sine has zero constant coefficient.",
+      "nonvacuity": "The constant term of the zeroth column yields the entry one at row zero and column zero, as shown in the OEIS examples.",
+      "quantifiers": "The natural column index determines a power series and the natural row index determines the degree of its extracted coefficient.",
+      "scope_and_credit": "Tebni’s dated Formula block gives the column expression and the Maple block confirms the conversion to entries. The entry’s References block points to Shannon and Ollerton’s earlier table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero degree term of the hyperbolic sine vanishes. The natural index type includes zero for the exponent and column, subject to the explicit bounds of each clause.",
+      "clause": "formal-series-and-indices",
+      "conclusion": "The series definition gives the same rational entry to both divisibility clauses. An integer witness in each admissible case establishes integrality of that entry.",
+      "definitions": "The formal hyperbolic sine has zero coefficient in every even degree and the reciprocal of the degree factorial in every odd degree. This is the stated series indexed by twice a natural number plus one.",
+      "dependencies": "Natural number parity identifies all odd degrees, and the rational casts of their factorials give the inverse coefficients used in the formal series.",
+      "hypotheses": "The coefficient field is the rationals. Inversion of the denominator takes place in the rational formal power series ring, where its constant coefficient is one.",
+      "nonvacuity": "The coefficient of degree one of the formal hyperbolic sine is one. The denominator with constant coefficient one has a formal inverse.",
+      "quantifiers": "The series degree, array indices and dyadic exponent are natural numbers and may begin at zero. The conjectures impose their own column bounds.",
+      "scope_and_credit": "The assumptions specify the convention used to interpret Tebni’s column generating function and the two ranges of the original conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Prime two and column one are included. Column zero and the diagonal are excluded by the two strict inequalities.",
+      "clause": "prime-rows",
+      "conclusion": "The specified coefficient equals the cast of an integer that is divisible by the prime row number, expressing the original congruence to zero in the integers.",
+      "definitions": "The entry uses the prime as both the coefficient degree and the factorial argument in the specified column generating function.",
+      "dependencies": "The first conjunct uses the rational series entry, integer casting and integer divisibility. No finite row cutoff or additional prime restriction appears in its domain.",
+      "hypotheses": "Natural primality and two strict inequalities impose the original requirement of a positive column less than the prime.",
+      "nonvacuity": "Prime two with column one satisfies both bounds and the primality test, so the first implication applies to an actual entry.",
+      "quantifiers": "The first conjunct quantifies over every natural prime row and every natural column strictly between zero and that row, with an integer witness for each admissible pair.",
+      "scope_and_credit": "This is the first conjecture in Tebni’s dated OEIS Comments and agrees with the first conjunct of the fixed positive result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent zero gives row one and admits column zero. The zeroth column is included for every exponent and the diagonal is excluded by the strict bound.",
+      "clause": "power-of-two-rows",
+      "conclusion": "The integer witness casts to the stated rational coefficient and is divisible by the integer cast of the power-of-two row number, giving residue zero.",
+      "definitions": "The natural power of two yields the row degree and its factorial. Coefficient extraction uses the same column series as the prime clause.",
+      "dependencies": "The second conjunct uses natural exponentiation, the shared rational coefficient construction and integer divisibility after casting the row modulus.",
+      "hypotheses": "The natural column type enforces the inclusive zero lower bound. The explicit strict inequality enforces the bound below the power-of-two row number.",
+      "nonvacuity": "The power of two is positive for every natural exponent, so column zero satisfies the range for each such row.",
+      "quantifiers": "The second conjunct quantifies over every natural exponent and every natural column below the resulting row, with an integer witness for each admissible pair.",
+      "scope_and_credit": "This is the second conjecture in Tebni’s dated OEIS Comments and agrees with the second conjunct of the fixed positive result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bc365970160ae89eb1f70c840337bc64b5ed8c3a9997e93d1bf2485378194f37",
+  "repository": "lean4human/L4H-20261210-233928-49F7-TebniA341724PrimeAndPowerOfTwoRowDivisibility",
+  "reviewer_operation": "site-review-u887Z5VcFO_oY6146EdcrOIY4GWKXfILabeb-LlI7Hg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Tebni’s dated Comments block in OEIS A341724 states two conjectures. The dated Formula and Maple blocks identify the exact column and factorial normalization. The frozen manuscript preserves both conjectures and explains their series convention. The two Lean conjuncts cover both assertions with their original bounds and their row indices as moduli. Each witness gives both integrality and divisibility of the specified entry.",
+  "source_digest": "6aeb2c2b56cb4f9457454927803182f30f3df8bc22f8b0e3f51ab53119ceb8f2",
+  "target_id": "proposition"
+}
