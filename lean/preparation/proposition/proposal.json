@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Define the entries of the triangle by\n$$\nT(n,k)=n![x^n]\\frac{x^k}{k!\\bigl(1-2\\sinh(-x)\\bigr)}.\n$$",
+      "id": "column-coefficients",
+      "lean_fragment": "  let denominator : PowerSeries ℚ :=\n    1 - 2 * PowerSeries.rescale (-1) sinh\n  let column (k : ℕ) : PowerSeries ℚ :=\n    PowerSeries.X ^ k * (PowerSeries.C ((k.factorial : ℚ)⁻¹) * denominator⁻¹)\n  let T (n k : ℕ) : ℚ := (n.factorial : ℚ) * PowerSeries.coeff n (column k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All indices and exponents are natural numbers, including zero. The notation $[x^n]$ extracts the ordinary coefficient of $x^n$. Take the inverse in the ring $\\mathbb{Q}[[x]]$ of rational formal power series, with $\\sinh x=\\sum_{j\\ge 0}x^{2j+1}/(2j+1)!$.",
+      "id": "formal-series-and-indices",
+      "lean_fragment": "  let sinh : PowerSeries ℚ :=\n    PowerSeries.mk fun n => if Even n then 0 else (n.factorial : ℚ)⁻¹\n  let denominator : PowerSeries ℚ :=\n    1 - 2 * PowerSeries.rescale (-1) sinh\n  let column (k : ℕ) : PowerSeries ℚ :=\n    PowerSeries.X ^ k * (PowerSeries.C ((k.factorial : ℚ)⁻¹) * denominator⁻¹)\n  let T (n k : ℕ) : ℚ := (n.factorial : ℚ) * PowerSeries.coeff n (column k)\n  (∀ p k : ℕ, Nat.Prime p → 0 < k → k < p →\n    ∃ z : ℤ, (z : ℚ) = T p k ∧ (p : ℤ) ∣ z) ∧\n  (∀ m k : ℕ, k < 2 ^ m →\n    ∃ z : ℤ, (z : ℚ) = T (2 ^ m) k ∧ ((2 ^ m : ℕ) : ℤ) ∣ z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For every prime $p$ and every $0<k<p$, the coefficient $T(p,k)$ is an integer divisible by $p$.",
+      "id": "prime-rows",
+      "lean_fragment": "  (∀ p k : ℕ, Nat.Prime p → 0 < k → k < p →\n    ∃ z : ℤ, (z : ℚ) = T p k ∧ (p : ℤ) ∣ z) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every $m\\ge 0$, put $n=2^m$. For every $0\\le k<n$, the coefficient $T(n,k)$ is an integer divisible by $n$.",
+      "id": "power-of-two-rows",
+      "lean_fragment": "  (∀ m k : ℕ, k < 2 ^ m →\n    ∃ z : ℤ, (z : ℚ) = T (2 ^ m) k ∧ ((2 ^ m : ℕ) : ℤ) ∣ z)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c0e2e18f5da2c5565cba9061c8abf22f9e38d48d",
+  "reading": {
+    "en": {
+      "contribution": "The target defines each entry by factorial-normalized coefficient extraction from the column exponential generating function. It asserts that each entry in the two prescribed ranges equals an integer divisible by its row number.",
+      "credit": "Mélika Tebni posted both conjectures and the column generating function in the On-Line Encyclopedia of Integer Sequences on September 4, 2023. The entry cites Table 3 of Anthony G. Shannon and Richard L. Ollerton’s 2021 paper for the array. Trureturing later proved both conjectures in Lean.",
+      "motivation": "The A341724 triangle records coefficients from Fibonacci power sums. Mélika Tebni asked whether the row number divides every entry in the specified columns of prime rows and rows whose indices are powers of two.",
+      "statement": "Define the entries of the triangle by\n$$\nT(n,k)=n![x^n]\\frac{x^k}{k!\\bigl(1-2\\sinh(-x)\\bigr)}.\n$$\n\nProve both of Tebni’s conjectures.\n\n1. For every prime $p$ and every $0<k<p$, the coefficient $T(p,k)$ is an integer divisible by $p$.\n2. For every $m\\ge 0$, put $n=2^m$. For every $0\\le k<n$, the coefficient $T(n,k)$ is an integer divisible by $n$.",
+      "title": "Tebni’s prime and power-of-two row divisibility conjectures for OEIS A341724"
+    },
+    "zh": {
+      "contribution": "命题从每一列的指数生成函数提取普通系数并乘以行号的阶乘，得到三角阵元素。两条结论都断言指定范围内的每个元素等于一个可被行号整除的整数。",
+      "credit": "二零二三年九月四日，Mélika Tebni 在整数数列在线百科全书补录了两条猜想和列生成函数。该条目引用 Anthony G. Shannon 与 Richard L. Ollerton 二零二一年论文的表三作为系数阵出处。Trureturing 后来在 Lean 中证明了这两条猜想。",
+      "motivation": "整数数列在线百科全书的 A341724 三角阵记录了斐波那契数幂和展开的系数。Mélika Tebni 分别询问，素数行及行号为二的幂的行中，指定列的元素是否都能被行号整除。",
+      "statement": "定义三角阵的元素为\n$$\nT(n,k)=n![x^n]\\frac{x^k}{k!\\bigl(1-2\\sinh(-x)\\bigr)}.\n$$\n\n证明 Tebni 的两条猜想。\n\n1. 对任意素数 $p$，只要 $0<k<p$，系数 $T(p,k)$ 是可被 $p$ 整除的整数。\n2. 对任意 $m\\ge 0$，令 $n=2^m$。只要 $0\\le k<n$，系数 $T(n,k)$ 是可被 $n$ 整除的整数。",
+      "title": "Tebni 关于 OEIS A341724 素数行和二的幂次行整除性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-233928-49F7-TebniA341724PrimeAndPowerOfTwoRowDivisibility",
+  "review_scope": {
+    "boundary_cases": "The prime clause admits prime two at column one and excludes column zero. The power-of-two clause admits both column zero and exponent zero. Both upper column bounds are strict.",
+    "correspondence": {
+      "conclusion": "In each range the rational entry equals the rational cast of an integer witness. The row number, cast to an integer, divides that witness, giving congruence to zero.",
+      "correspondence": "The two Lean conjuncts represent the two source assertions in order. Both use the same factorial-normalized coefficient of the exact column generating function and preserve the source quantifier ranges and the two moduli.",
+      "definitions": "The formal hyperbolic sine has reciprocal factorial coefficients at odd degrees. Rescaling its indeterminate by negative one produces the signed argument. The monomial, reciprocal column factorial and formal inverse give the source column series. Multiplying the ordinary coefficient by the row factorial gives the entry.",
+      "hypotheses": "All indices and exponents are natural numbers. The prime clause requires a prime row and a positive column below the row. The power-of-two clause permits every natural exponent and every natural column below the resulting row.",
+      "reviewer": "site-review-u887Z5VcFO_oY6146EdcrOIY4GWKXfILabeb-LlI7Hg",
+      "scope": "The frozen target contains the two original conjectures posted by Tebni. Blueprint Theorem 1.5 gives their conjunction in the positive direction through the fixed Trureturing declaration.",
+      "source_statement": "The two conjectures appear in Mélika Tebni’s dated Comments block of OEIS A341724. Tebni gives the column series in the Formula block and implements the factorial-normalized extraction in Maple on the same date."
+    },
+    "dependencies": "The target constructs the series and divisibility assertion using Mathlib. The separate solution invokes the fixed Trureturing result for the same series and quantifiers.",
+    "domains": "Row and column indices and the exponent range over the natural numbers. The coefficient and formal inverse use rational formal power series. The divisibility witness and modulus are integers.",
+    "nonvacuity": "Prime two and column one satisfy the prime clause. Column zero is admissible for every dyadic row because each power of two is positive, including the row one from exponent zero.",
+    "preparer": "site-publication-c0e2e18f5da2c5565cba9061c8abf22f9e38d48d",
+    "reviewer": "site-review-u887Z5VcFO_oY6146EdcrOIY4GWKXfILabeb-LlI7Hg",
+    "source_sha256": "6aeb2c2b56cb4f9457454927803182f30f3df8bc22f8b0e3f51ab53119ceb8f2",
+    "target_digest": "c88b60c70eb62e4781fceb87c2b36b4b7f7ee2aaf75712956915cf3bcfac0330"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mélika Tebni"
+    ],
+    "locator": "OEIS A341724, COMMENTS, both conjectures credited to Tebni on September 4, 2023, and FORMULA, the column exponential generating function credited to Tebni on the same date.",
+    "path": "README.md",
+    "prior_credit": "Mélika Tebni proposed both conjectures and supplied the column generating function. Anthony G. Shannon and Richard L. Ollerton give the underlying array in Table 3 of their 2021 paper. Trureturing proves both conjectures in TebniA341724RowDivisibility.result.",
+    "revision": "c0e2e18f5da2c5565cba9061c8abf22f9e38d48d",
+    "sha256": "6aeb2c2b56cb4f9457454927803182f30f3df8bc22f8b0e3f51ab53119ceb8f2"
+  },
+  "source_digest": "6aeb2c2b56cb4f9457454927803182f30f3df8bc22f8b0e3f51ab53119ceb8f2",
+  "sources": {
+    "README.md": {
+      "sha256": "6aeb2c2b56cb4f9457454927803182f30f3df8bc22f8b0e3f51ab53119ceb8f2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let sinh : PowerSeries ℚ :=\n    PowerSeries.mk fun n => if Even n then 0 else (n.factorial : ℚ)⁻¹\n  let denominator : PowerSeries ℚ :=\n    1 - 2 * PowerSeries.rescale (-1) sinh\n  let column (k : ℕ) : PowerSeries ℚ :=\n    PowerSeries.X ^ k * (PowerSeries.C ((k.factorial : ℚ)⁻¹) * denominator⁻¹)\n  let T (n k : ℕ) : ℚ := (n.factorial : ℚ) * PowerSeries.coeff n (column k)\n  (∀ p k : ℕ, Nat.Prime p → 0 < k → k < p →\n    ∃ z : ℤ, (z : ℚ) = T p k ∧ (p : ℤ) ∣ z) ∧\n  (∀ m k : ℕ, k < 2 ^ m →\n    ∃ z : ℤ, (z : ℚ) = T (2 ^ m) k ∧ ((2 ^ m : ℕ) : ℤ) ∣ z)\n",
+    "state": "preparing",
+    "target_digest": "c88b60c70eb62e4781fceb87c2b36b4b7f7ee2aaf75712956915cf3bcfac0330"
+  },
+  "target_id": "proposition"
+}
