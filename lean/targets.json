@@ -24,6 +24,30 @@
           "value": "两条猜想给出 A341724 三角阵在指定素数行和二的幂次行中的统一整除性质，二的幂次行的结论也涵盖第零列。"
         }
       },
+      "review": {
+        "boundary_cases": "The prime clause admits prime two at column one and excludes column zero. The power-of-two clause admits both column zero and exponent zero. Both upper column bounds are strict.",
+        "correspondence": {
+          "conclusion": "In each range the rational entry equals the rational cast of an integer witness. The row number, cast to an integer, divides that witness, giving congruence to zero.",
+          "correspondence": "The two Lean conjuncts represent the two source assertions in order. Both use the same factorial-normalized coefficient of the exact column generating function and preserve the source quantifier ranges and the two moduli.",
+          "definitions": "The formal hyperbolic sine has reciprocal factorial coefficients at odd degrees. Rescaling its indeterminate by negative one produces the signed argument. The monomial, reciprocal column factorial and formal inverse give the source column series. Multiplying the ordinary coefficient by the row factorial gives the entry.",
+          "hypotheses": "All indices and exponents are natural numbers. The prime clause requires a prime row and a positive column below the row. The power-of-two clause permits every natural exponent and every natural column below the resulting row.",
+          "reviewer": "site-review-u887Z5VcFO_oY6146EdcrOIY4GWKXfILabeb-LlI7Hg",
+          "scope": "The frozen target contains the two original conjectures posted by Tebni. Blueprint Theorem 1.5 gives their conjunction in the positive direction through the fixed Trureturing declaration.",
+          "source_statement": "The two conjectures appear in Mélika Tebni’s dated Comments block of OEIS A341724. Tebni gives the column series in the Formula block and implements the factorial-normalized extraction in Maple on the same date."
+        },
+        "dependencies": "The target constructs the series and divisibility assertion using Mathlib. The separate solution invokes the fixed Trureturing result for the same series and quantifiers.",
+        "domains": "Row and column indices and the exponent range over the natural numbers. The coefficient and formal inverse use rational formal power series. The divisibility witness and modulus are integers.",
+        "evidence": {
+          "audit_sha256": "9ba36203c83c6c789ff84de0a4a17c1b8f226dc1090912f72d8fe7f6c2ffda79",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bc365970160ae89eb1f70c840337bc64b5ed8c3a9997e93d1bf2485378194f37"
+        },
+        "nonvacuity": "Prime two and column one satisfy the prime clause. Column zero is admissible for every dyadic row because each power of two is positive, including the row one from exponent zero.",
+        "preparer": "site-publication-c0e2e18f5da2c5565cba9061c8abf22f9e38d48d",
+        "reviewer": "site-review-u887Z5VcFO_oY6146EdcrOIY4GWKXfILabeb-LlI7Hg",
+        "source_sha256": "6aeb2c2b56cb4f9457454927803182f30f3df8bc22f8b0e3f51ab53119ceb8f2",
+        "target_digest": "c88b60c70eb62e4781fceb87c2b36b4b7f7ee2aaf75712956915cf3bcfac0330"
+      },
       "source": {
         "authors": [
           "Mélika Tebni"
@@ -34,7 +58,7 @@
         "revision": "c0e2e18f5da2c5565cba9061c8abf22f9e38d48d",
         "sha256": "6aeb2c2b56cb4f9457454927803182f30f3df8bc22f8b0e3f51ab53119ceb8f2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c88b60c70eb62e4781fceb87c2b36b4b7f7ee2aaf75712956915cf3bcfac0330"
     }
   }
